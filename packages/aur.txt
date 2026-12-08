@@ -2,3 +2,5 @@
 hyprshot
 sddm-sugar-candy-git
 wlogout
+waterfox-bin
+ttf-pxplus-ibm-vga8

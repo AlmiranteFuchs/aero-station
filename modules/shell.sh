@@ -20,4 +20,9 @@ if [ "$SHELL" != "$(command -v zsh)" ]; then
   echo "    (vale depois do logout/login)"
 fi
 
+# waterfox como browser padrao (instalado via AUR)
+xdg-settings set default-web-browser waterfox.desktop 2>/dev/null || \
+  xdg-settings set default-web-browser waterfox-browser.desktop 2>/dev/null || \
+  echo "   !! default browser: confere o .desktop name com 'ls /usr/share/applications | grep -i water'"
+
 exit $((FAIL > 0 ? 1 : 0))

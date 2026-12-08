@@ -47,7 +47,7 @@ alias tempo='~/.config/eww/scripts/weather.sh --getdata && cat ~/.cache/eww/weat
 # path
 export PATH="$HOME/.local/bin:$PATH"
 export EDITOR=nvim
-export BROWSER=firefox
+export BROWSER=waterfox
 
 # boas-vindas y2k: so em shell interativo de terminal (nao em scripts/scp)
 if [[ -o interactive ]] && [[ -z "$FASTFETCH_SHOWN" ]] && command -v fastfetch >/dev/null; then

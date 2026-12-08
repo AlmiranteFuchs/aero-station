@@ -87,7 +87,7 @@ task_dots() {
     fi
     ln -sfn "$d" "$target" || warn "falhou link $name"
   done
-  chmod +x "$REPO_DIR"/config/eww/scripts/*.sh "$REPO_DIR"/scripts/*.sh 2>/dev/null || true
+  chmod +x "$REPO_DIR"/config/eww/scripts/*.sh "$REPO_DIR"/config/kitty/splash.sh "$REPO_DIR"/scripts/*.sh 2>/dev/null || true
 }
 
 task_wallpapers() {
