@@ -1,0 +1,4 @@
+# pacotes do AUR (yay -S). Separado do base pq exige yay.
+hyprshot
+sddm-sugar-candy-git
+wlogout

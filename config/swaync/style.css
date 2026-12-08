@@ -1,0 +1,33 @@
+/* aero-station · swaync - vidro fosco */
+/* o blur em si vem do layerrule no hyprland.conf */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "DejaVu Sans", sans-serif;
+}
+
+.control-center {
+  background: rgba(220, 240, 248, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+}
+
+.notification {
+  background: rgba(235, 247, 252, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  margin: 6px;
+}
+
+.notification-content {
+  color: #1a2b33;
+}
+
+.widget-title {
+  color: #1a2b33;
+  font-weight: bold;
+  margin: 8px;
+}
+
+.widget-mpris {
+  border-radius: 12px;
+}

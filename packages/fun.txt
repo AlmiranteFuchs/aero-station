@@ -1,0 +1,21 @@
+# futilidades anos 2000 (modulo fun.sh) - pacman
+fastfetch
+cmatrix
+cava
+tty-clock
+cool-retro-term
+cowsay
+fortune-mod
+lolcat
+audacious
+audacious-plugins
+kmines
+aisleriot
+btop
+peaclock
+
+# AUR (modulo fun.sh instala com yay):
+# pipes.sh
+# asciiquarium
+# spacecadetpinball-git
+# winamp-classic-skins (skins .wsz pro audacious)

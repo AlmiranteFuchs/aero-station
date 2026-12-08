@@ -1,0 +1,38 @@
+;; aero-station · widgets extras estilo rainmeter anos 2000
+;; incluir com (include "widgets_extra.yuck") no eww.yuck
+
+;; --- now playing: playerctl poll ---
+(defpoll NP_STATUS :interval "3s" :initial "⏸"
+  "playerctl status 2>/dev/null || echo parado")
+(defpoll NP_TITLE :interval "3s" :initial ""
+  "playerctl metadata --format '{{ artist }} - {{ title }}' 2>/dev/null | cut -c1-38")
+
+(defwidget nowplaying []
+  (box :halign "center" :valign "center" :class "container"
+    (box :class "nowplaying" :orientation "v"
+      (label :class "np-label" :text "♪ tocando agora")
+      (label :class "np-title" :text NP_TITLE)
+      (box :halign "center" :spacing 12
+        (button :onclick "playerctl previous" (label :text "⏮"))
+        (button :onclick "playerctl play-pause" (label :text NP_STATUS))
+        (button :onclick "playerctl next" (label :text "⏭"))))))
+
+;; --- sysmon: cpu / ram estilo sidebar do vista ---
+(defpoll SYS_CPU :interval "2s"
+  "grep 'cpu ' /proc/stat | awk '{usage=($2+$4)*100/($2+$4+$5)} END {printf \"%.0f\", usage}'")
+(defpoll SYS_MEM :interval "3s"
+  "free | awk '/Mem:/ {printf \"%.0f\", $3/$2*100}'")
+(defpoll SYS_UPTIME :interval "60s"
+  "uptime -p | sed 's/up //'")
+
+(defwidget sysmon []
+  (box :halign "center" :valign "center" :class "container"
+    (box :class "sysmon" :orientation "v" :spacing 6
+      (label :class "sys-label" :text "sistema")
+      (box :orientation "h" :spacing 8
+        (label :text "cpu")
+        (progress :value SYS_CPU :orientation "h" :class "sys-bar"))
+      (box :orientation "h" :spacing 8
+        (label :text "mem")
+        (progress :value SYS_MEM :orientation "h" :class "sys-bar"))
+      (label :class "sys-uptime" :text SYS_UPTIME))))

@@ -1,0 +1,22 @@
+# gamedev + musica (modulo dev.sh)
+# pacman:
+godot
+blender
+gimp
+inkscape
+krita
+audacity
+lmms
+ardour
+git
+base-devel
+neovim
+mise
+docker
+docker-compose
+
+# AUR (instalado com yay -S junto):
+# reaper
+# aseprite
+# vital-synth
+# surge-xt

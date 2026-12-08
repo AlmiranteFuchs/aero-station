@@ -1,0 +1,61 @@
+# pacotes base (pacman). EndeavourOS + repositórios oficiais do Arch.
+# core do desktop
+hyprland
+hyprpaper
+hyprlock
+hypridle
+hyprpicker
+waybar
+wofi
+eww
+swaync
+kitty
+sddm
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+polkit-gnome
+qt5-wayland
+qt6-wayland
+
+# audio / multimidia
+pipewire
+wireplumber
+pipewire-pulse
+pipewire-alsa
+pavucontrol
+playerctl
+
+# rede / bluetooth / energia
+networkmanager
+network-manager-applet
+blueman
+brightnessctl
+upower
+
+# clipboard / screenshot / arquivo
+cliphist
+wl-clipboard
+grim
+slurp
+caja
+unzip
+p7zip
+rsync
+
+# fontes
+noto-fonts
+noto-fonts-emoji
+ttf-jetbrains-mono-nerd
+ttf-dejavu
+otf-font-awesome
+
+# sistema / hardware
+mesa
+vulkan-intel
+intel-media-driver
+libva-intel-driver
+tlp
+thermald
+fprintd
+fwupd
+gsettings-desktop-schemas
