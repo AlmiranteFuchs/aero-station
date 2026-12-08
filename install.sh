@@ -38,10 +38,12 @@ c()    { printf '\033[%sm%s\033[0m\n' "$1" "$2"; }
 info() { c "36" "==> $*"; }
 warn() { c "33" "   !! $*"; }
 
-# roda cmd em background, gravando log + status; nunca mata o script
+# roda cmd em background: output aparece ao vivo prefixado com [nome]
+# e tambem grava em logs/<nome>.log; nunca mata o script
 run() {
   local name=$1; shift
-  { "$@" >"$LOGS/$name.log" 2>&1; echo "$name $?" >>"$LOGS/status"; } &
+  { "$@" 2>&1 | tee "$LOGS/$name.log" | sed "s/^/[$name] /"
+    echo "$name ${PIPESTATUS[0]}" >>"$LOGS/status"; } &
   echo "   ↳ $name (pid $!)"
 }
 
@@ -110,13 +112,14 @@ info "aero-station install — logs em $LOGS"
 
 if [ "$DO_PKGS" = 1 ]; then
   # pacotes sao chain sequencial (pacman lock), rodam como 1 job
+  # output ao vivo com tag [pkgs] ou [dev]/[fun], log separado em packages.log
   {
-    task_pkgs;  echo "pkgs-base $?" >>"$LOGS/status"
-    task_aur;   echo "pkgs-aur $?"  >>"$LOGS/status"
-    [ "$DO_DEV" = 1 ] && { task_dev; echo "dev $?" >>"$LOGS/status"; }
-    [ "$DO_FUN" = 1 ] && { task_fun; echo "fun $?" >>"$LOGS/status"; }
-  } >"$LOGS/packages.log" 2>&1 &
-  echo "   ↳ chain de pacotes (pid $!)"
+    tag=pkgs-base; task_pkgs 2>&1 | sed "s/^/[pkgs] /";  echo "$tag ${PIPESTATUS[0]}" >>"$LOGS/status"
+    tag=pkgs-aur;  task_aur  2>&1 | sed "s/^/[aur] /";   echo "$tag ${PIPESTATUS[0]}" >>"$LOGS/status"
+    [ "$DO_DEV" = 1 ] && { tag=dev; task_dev 2>&1 | sed "s/^/[dev] /"; echo "$tag ${PIPESTATUS[0]}" >>"$LOGS/status"; }
+    [ "$DO_FUN" = 1 ] && { tag=fun; task_fun 2>&1 | sed "s/^/[fun] /"; echo "$tag ${PIPESTATUS[0]}" >>"$LOGS/status"; }
+  } 2>&1 | tee "$LOGS/packages.log" &
+  echo "   ↳ chain de pacotes (pid $!) — output ao vivo abaixo"
 fi
 
 if [ "$DO_DOTS" = 1 ]; then
