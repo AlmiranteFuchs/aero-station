@@ -9,6 +9,7 @@ Workstation plug-and-play pro **Dell XPS 9310** rodando **EndeavourOS + Hyprland
 - **Visual:** GTK theme diinki-aero · icons crystal-remix · wallpapers frutiger
 - **Hardware (xps9310):** tlp · thermald · fprintd · fwupd · Intel VAAPI · gestos no touchpad
 - **Dev (opcional `--dev`):** godot · reaper · aseprite · lmms · ardour · blender · gimp · docker
+- **Extras:** wlogout (menu de energia de vidro) · wlsunset (night light) · wf-recorder · cheatsheet de atalhos no `SUPER+/`
 - **Fun (opcional `--fun`):** cmatrix · cava · pipes.sh · asciiquarium · tty-clock · peaclock · cool-retro-term · audacious (winamp skins) · Space Cadet Pinball · kmines · aisleriot
 
 ## Instalação (EndeavourOS limpo)

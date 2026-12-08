@@ -64,3 +64,5 @@ gsettings-desktop-schemas
 zsh
 zsh-autosuggestions
 zsh-syntax-highlighting
+wlsunset
+wf-recorder
