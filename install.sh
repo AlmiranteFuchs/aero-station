@@ -75,6 +75,7 @@ task_dev()  { bash "$REPO_DIR/modules/dev.sh"; }
 task_fun()  { bash "$REPO_DIR/modules/fun.sh"; }
 task_sddm() { bash "$REPO_DIR/modules/sddm.sh"; }
 task_hw()   { bash "$REPO_DIR/modules/xps9310.sh"; }
+task_shell() { bash "$REPO_DIR/modules/shell.sh"; }
 
 task_dots() {
   mkdir -p "$HOME/.config"
@@ -130,6 +131,7 @@ wait
 if [ "$DO_PKGS" = 1 ]; then
   [ "$DO_SDDM" = 1 ] && run sddm task_sddm
   [ "$DO_HW" = 1 ]   && run hardware task_hw
+  run shell task_shell
   wait
 fi
 

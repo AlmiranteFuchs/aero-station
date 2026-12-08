@@ -59,3 +59,8 @@ thermald
 fprintd
 fwupd
 gsettings-desktop-schemas
+
+# shell
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
